@@ -1,0 +1,55 @@
+# ============================================
+# PRODUCTION WEB APP - TERRAFORM VARIABLES
+# ============================================
+# Project: Production Web Application Infrastructure
+# Author: Aishwarya Rachakonda
+# Date: February 13, 2026
+# Description: Example variable values for production deployment
+# ============================================
+
+# ============================================
+# PROJECT CONFIGURATION
+# ============================================
+project_name = "prod-webapp"
+environment  = "production"
+region       = "us-east-1"
+
+# ============================================
+# VPC CONFIGURATION
+# ============================================
+vpc_cidr           = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b", "us-east-1c"]
+public_subnets     = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
+private_subnets    = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
+
+# ============================================
+# AUTO SCALING CONFIGURATION
+# ============================================
+instance_type    = "t3.micro"
+min_size         = 2
+max_size         = 10
+desired_capacity = 2
+key_name         = "webapp-key"
+
+# ============================================
+# SCALING POLICY CONFIGURATION
+# ============================================
+scale_up_threshold   = 80
+scale_down_threshold = 30
+target_cpu_utilization = 70
+
+# ============================================
+# OUTPUT DIRECTORY
+# ============================================
+output_dir = "./outputs"
+
+# ============================================
+# TAGS
+# ============================================
+tags = {
+  Environment = "production"
+  Project     = "prod-webapp"
+  ManagedBy   = "Terraform"
+  Owner       = "Aishwarya Rachakonda"
+  CostCenter  = "IT-12345"
+}
